@@ -8,6 +8,7 @@ interface ProfessorPhotoFrameProps {
   aspectRatioClass?: string;
   alt?: string;
   showVignette?: boolean;
+  priority?: boolean;
 }
 
 export const ProfessorPhotoFrame: React.FC<ProfessorPhotoFrameProps> = ({
@@ -16,6 +17,7 @@ export const ProfessorPhotoFrame: React.FC<ProfessorPhotoFrameProps> = ({
   aspectRatioClass = 'aspect-[4/5]',
   alt = 'Professor R. Costa',
   showVignette = false,
+  priority = false,
 }) => {
   // Fontes sequenciais de carregamento para garantir que a foto sempre apareça na Hostinger
   // 1. Asset com hash do Vite (elimina qualquer cache antigo no navegador/Hostinger)
@@ -56,8 +58,9 @@ export const ProfessorPhotoFrame: React.FC<ProfessorPhotoFrameProps> = ({
           src={currentSrc}
           alt={alt}
           onError={handleImageError}
-          loading="eager"
-          decoding="sync"
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchPriority={priority ? 'high' : 'auto'}
           className={`${imageClassName} transition-transform duration-700 group-hover:scale-[1.02]`}
         />
 

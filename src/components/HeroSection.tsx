@@ -78,6 +78,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenCheckout }) => {
               <ProfessorPhotoFrame
                 aspectRatioClass="aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5]"
                 alt="Professor R. Costa"
+                priority={true}
               />
             </div>
           </div>
